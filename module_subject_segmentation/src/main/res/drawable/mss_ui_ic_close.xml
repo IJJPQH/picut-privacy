@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 相机页关闭；可替换为设计稿 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <path
+      android:pathData="M6,6L18,18M18,6L6,18"
+      android:strokeWidth="2.2"
+      android:strokeColor="#FFFFFF"
+      android:strokeLineCap="round"
+      android:fillColor="#00000000" />
+</vector>

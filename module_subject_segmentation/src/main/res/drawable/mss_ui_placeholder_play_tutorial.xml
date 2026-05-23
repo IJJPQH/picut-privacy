@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 占位图：「灵感与教程」旁播放图标；替换同名或改 ArtStampHomeDrawables.Placeholder -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <path
+      android:pathData="M3,3h8v8h-8z"
+      android:fillColor="#2C2C2C" />
+  <path
+      android:pathData="M5.2,4.5L9,6.25v1.5L5.2,9.5V4.5z"
+      android:fillColor="#F2F1EE" />
+</vector>

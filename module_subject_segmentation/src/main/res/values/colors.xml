@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="mss_home_background">#F2F1EE</color>
+  <color name="mss_home_bottom_bar">#F5F4F0</color>
+  <color name="mss_home_on_surface">#2C2C2C</color>
+  <color name="mss_home_stamp_fill">#FFFFFF</color>
+  <color name="mss_home_stamp_border">#D9D5CC</color>
+  <color name="mss_home_fab">#1A1A1A</color>
+  <color name="mss_favorites_bg">#F2F1EE</color>
+  <color name="mss_favorites_on_surface">#2C2C2C</color>
+  <color name="mss_favorites_muted">#6E6D68</color>
+  <color name="mss_favorites_link">#1976D2</color>
+  <color name="mss_favorites_bar">#E8E6E0</color>
+  <color name="mss_favorites_card">#FFFFFF</color>
+  <color name="mss_favorites_fab">#1A1A1A</color>
+  <color name="mss_favorites_badge_on">#FFFFFF</color>
+  <color name="mss_favorite_detail_bg">#0E0E0E</color>
+  <color name="mss_favorite_detail_dim">#66000000</color>
+  <color name="mss_favorite_detail_on_dark">#F5F5F5</color>
+  <color name="mss_favorite_detail_muted">#9E9E9E</color>
+  <color name="mss_favorite_detail_delete">#E53935</color>
+  <color name="mss_favorite_detail_pill">#2C2C2C</color>
+  <color name="mss_editor_canvas_bg">#E5E4E0</color>
+  <color name="mss_editor_panel_bg">#F2F1EE</color>
+  <color name="mss_editor_subtitle">#6E6D68</color>
+  <color name="mss_editor_mould_selected">#FFFFFF</color>
+  <color name="mss_editor_mould_unselected">#E8E6E0</color>
+  <color name="mss_editor_button_disabled">#9E9E9E</color>
+  <color name="mss_editor_card_bg">#FFFFFF</color>
+  <color name="mss_editor_card_border">#D9D5CC</color>
+  <color name="mss_editor_fab_ghost">#F0EFEB</color>
+  <color name="mss_home_top_bar">#FFFFFF</color>
+</resources>

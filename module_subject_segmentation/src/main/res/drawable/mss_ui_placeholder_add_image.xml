@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 占位图：主区域「选图+」；替换同名 drawable 或改 ArtStampHomeDrawables.Placeholder -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <path
+      android:pathData="M3,4c0,-0.6 0.4,-1 1,-1h16c0.6,0 1,0.4 1,1v16c0,0.6 -0.4,1 -1,1H4c-0.6,0 -1,-0.4 -1,-1V4z"
+      android:fillColor="#E8E6E0" />
+  <path
+      android:pathData="M4,15l3,-3.5 2.5,2.5L16,7l2,2v8H4v-2zM8,8.5a1.5,1.5 0,1 1,0.01 0z"
+      android:fillColor="#B0ACA5" />
+  <path
+      android:pathData="M15.5,14.5L15.5,18M13.5,16.2h4"
+      android:strokeWidth="1.2"
+      android:strokeColor="#2C2C2C"
+      android:strokeLineCap="round" />
+  <path
+      android:pathData="M3,4c0,-0.6 0.4,-1 1,-1h16c0.6,0 1,0.4 1,1v16c0,0.6 -0.4,1 -1,1H4c-0.6,0 -1,-0.4 -1,-1V4z"
+      android:strokeWidth="0.6"
+      android:strokeColor="#6E6A63"
+      android:fillColor="#00000000" />
+</vector>

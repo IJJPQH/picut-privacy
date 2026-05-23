@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <dimen name="mss_viewfinder_width">280dp</dimen>
+  <!-- 相机页：取景/抠图映射框整体上移距离（与其它 UI 占位平衡观感） -->
+  <dimen name="mss_camera_viewfinder_vertical_offset_up">48dp</dimen>
+  <!-- 邮票：齿孔向外到直角外框的等距白边 -->
+  <dimen name="mss_stamp_content_inset">8dp</dimen>
+</resources>

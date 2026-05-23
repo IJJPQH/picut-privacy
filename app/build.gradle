@@ -2,124 +2,50 @@ plugins {
     id 'com.android.application'
     id 'kotlin-android'
     id 'kotlin-kapt'
-    id 'android-junk-code'
-}
-// xml文件中的java类混淆器，源码级混淆，会直接改动源码,谨慎操作！！！
-apply plugin: "xml-class-guard"
-// 爱剪辑检测插件
-apply plugin: 'check-config-plugin'
-
-// 四大组件与自定义view混淆，暂未启用
-xmlClassGuard {
-    findAabConstraintReferencedIds = false
-    findAndConstraintReferencedIds = false
-    //用于增量混淆的 mapping 文件
-    mappingFile = file("xml-class-mapping.txt")
-}
-
-//这句一般不需要修改
-def VIP_BUY_DESC = "\"本产品VIP会员包括多种会员，使用时长取决于您的购买选择。【非永久会员】 可自行进行选择续费，续费后会员时间将叠加；购买【永久会员】后，这一切都无需再付费。\""
-
-//垃圾代码文件生成包名  默认为当前项目的applicationId
-String CREATE_PACKAGE_NAME = rootProject.ext.autoConfig.APPLICATION_ID
-//垃圾资源文件的名字前缀  默认为当前项目的applicationId去掉“.”
-String RESOURCE_NAME = rootProject.ext.autoConfig.APPLICATION_ID.replace(".", "")
-// 读取ProjectId.properties配置
-Properties properties = new Properties()
-properties.load(project.rootProject.file('ProjectId.properties').newDataInputStream())
-// 是否为本地打包
-boolean IS_LOCAL_BUILD = properties.getProperty('IS_LOCAL_BUILD').toBoolean()
-// 是否混淆
-boolean useGuard = properties.getProperty('USE_GUARD').toBoolean()
-int channelId = properties.getProperty('MARKET_ID').toInteger()
-// apk输入路径
-String APK_OUT_PATH = rootDir.getAbsolutePath() + "/build/apk/release/"
-String path = properties.getProperty("APP_OUT_PATH")
-if (null != path && "" != path) {
-    APK_OUT_PATH = path
-}
-println("apk output path: ${APK_OUT_PATH}")
-
-// 获取渠道对应的app名称、公司名称、隐私地址
-def appNamePrefix = "APP_NAME_"
-def companyPrefix = "COMPANY_NAME_"
-def privacyPrefix = "PRIVACY_"
-
-def getTargetConfig(String prefix, String channelName) {
-    def cName = channelName.toUpperCase()
-    def key = prefix + cName
-    def configValue = rootProject.ext.autoConfig[key]
-    if (configValue == null) {
-        key = "${prefix}OTHER"
-        configValue = rootProject.ext.autoConfig[key]
-        System.out.println("渠道${channelName},未找到${prefix}对应的值，使用默认${configValue}")
-    }
-    return configValue
-}
-
-def appIconPrefix = "@drawable/module_common_app_icon"
-
-// BuildConfig字段
-String[] fieldKeys = ["VIP_CONTENT", "WX_APP_ID", "WX_APP_SECRET", "ALI_LOGIN_KEY", "SDK_DATA", "PERMISSION_DATA", "HTTP_HOST", "BUGLY_APPID", "MARKET_ID"]
-def fieldKeyValue = new HashMap<String, String>()
-fieldKeyValue.put(fieldKeys[0], rootProject.ext.autoConfig.VIP_FUN_DESC)
-fieldKeyValue.put(fieldKeys[1], rootProject.ext.autoConfig.APP_WX_APPID)
-fieldKeyValue.put(fieldKeys[2], rootProject.ext.autoConfig.APP_WX_SERCET_DATA)
-fieldKeyValue.put(fieldKeys[3], rootProject.ext.autoConfig.APP_ALI_LOGIN_DATA)
-fieldKeyValue.put(fieldKeys[4], rootProject.ext.autoConfig.APP_SDK_DATA.replaceAll("\"", "\\\\\""))
-fieldKeyValue.put(fieldKeys[5], rootProject.ext.autoConfig.APP_PERMISSION_DATA.replaceAll("\"", "\\\\\""))
-fieldKeyValue.put(fieldKeys[6], rootProject.ext.autoConfig.HTTP_HOST)
-fieldKeyValue.put(fieldKeys[7], rootProject.ext.autoConfig.BUGLY_APPID)
-fieldKeyValue.put(fieldKeys[8], channelId)
-
-// 证书路径
-def keyPath = "../key/testkey.jks"
-if (rootProject.ext.autoConfig.KEYSTORE_NAME != null) {
-    keyPath = "../key/${rootProject.ext.autoConfig.KEYSTORE_NAME}"
 }
 
 android {
-    signingConfigs {
-        debug {
-            v1SigningEnabled true
-            v2SigningEnabled true
-            storeFile file(keyPath)
-            storePassword rootProject.ext.autoConfig.KEYSTORE_PASS
-            keyAlias rootProject.ext.autoConfig.KEY_ALIAS
-            keyPassword rootProject.ext.autoConfig.KEY_ALIAS_PASS
-        }
+    namespace 'com.scbgbm.iq'
 
-        release {
-            v1SigningEnabled true
-            v2SigningEnabled true
-            storeFile file(keyPath)
-            storePassword rootProject.ext.autoConfig.KEYSTORE_PASS
-            keyAlias rootProject.ext.autoConfig.KEY_ALIAS
-            keyPassword rootProject.ext.autoConfig.KEY_ALIAS_PASS
-        }
-    }
-
-    compileSdk rootProject.ext.android.compileSdkVersion
+    compileSdk 34
 
     defaultConfig {
-        applicationId rootProject.ext.autoConfig.APPLICATION_ID
-        minSdkVersion rootProject.ext.android.minSdkVersion
-        targetSdkVersion rootProject.ext.android.targetSdkVersion
-        versionCode rootProject.ext.autoConfig.VERSION_CODE
-        versionName rootProject.ext.autoConfig.VERSION_NAME
-        manifestPlaceholders = [UMENG_CHANNEL_VALUE: "umeng"]
+        applicationId "com.scbgbm.iq"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
-        ndk {
-            abiFilters "armeabi-v7a", "arm64-v8a"
-        }
+        manifestPlaceholders = [
+            UMENG_CHANNEL_KEY  : "GooglePlay",
+            UMENG_CHANNEL_VALUE: "googleplay",
+            APP_ICON           : "@mipmap/ic_launcher",
+            APP_NAME           : "@string/app_name",
+            PRIVACY_URL        : "https://example.com/privacy",
+            COMPANY_NAME       : "@string/app_name",
+            PAY_SCHEME_PREFIX  : "googleplay",
+        ]
 
-        resConfigs "en", "zh-rCN", "zh"
-        vectorDrawables.useSupportLibrary = true
+        buildConfigField "String", "APP_NAME", "\"GooglePlay\""
+        buildConfigField "String", "PRIVACY_URL", "\"https://example.com/privacy\""
+        buildConfigField "String", "COMPANY_NAME", "\"@string/app_name\""
+        buildConfigField "String", "VIP_BUY_DESC", "\"\""
+        buildConfigField "String", "VIP_CONTENT", "\"\""
+        buildConfigField "String", "WX_APP_ID", "\"\""
+        buildConfigField "String", "WX_APP_SECRET", "\"\""
+        buildConfigField "String", "ALI_LOGIN_KEY", "\"\""
+        buildConfigField "String", "SDK_DATA", "\"\""
+        buildConfigField "String", "PERMISSION_DATA", "\"\""
+        buildConfigField "String", "HTTP_HOST", "\"https://api.example.com\""
+        buildConfigField "String", "BUGLY_APPID", "\"\""
+        buildConfigField "int", "MARKET_ID", "0"
+        buildConfigField "boolean", "offline", "false"
 
-        javaCompileOptions {
-            annotationProcessorOptions {
-                arguments = [AROUTER_MODULE_NAME: project.getName()]
+        kapt {
+            arguments {
+                arg("AROUTER_MODULE_NAME", project.getName())
             }
         }
     }
@@ -127,15 +53,11 @@ android {
     buildTypes {
         debug {
             minifyEnabled false
-            signingConfig signingConfigs.debug
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
-
         release {
-            minifyEnabled useGuard
-            shrinkResources useGuard
-            signingConfig signingConfigs.release
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
         }
     }
 
@@ -144,317 +66,34 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = '17'
-    }
-
-    // ************************************多渠道打包配置**************************************************
-
-    flavorDimensions "market"
-
-    productFlavors {
-
-        xiaomi {
-            manifestPlaceholders = [
-                    UMENG_CHANNEL_VALUE: "xiaomi",
-                    UMENG_CHANNEL_KEY  : rootProject.ext.autoConfig.APP_UMENG_KEY,
-                    APP_ICON           : appIconPrefix,
-                    APP_NAME           : getTargetConfig(appNamePrefix, name),
-                    PRIVACY_URL        : getTargetConfig(privacyPrefix, name),
-                    COMPANY_NAME       : getTargetConfig(companyPrefix, name),
-                    PAY_SCHEME_PREFIX  : RESOURCE_NAME,
-            ]
-            buildConfigField "String", "APP_NAME", "\"${getTargetConfig(appNamePrefix, name)}\""
-            buildConfigField "String", "PRIVACY_URL", "\"${getTargetConfig(privacyPrefix, name)}\""
-            buildConfigField "String", "COMPANY_NAME", "\"${getTargetConfig(companyPrefix, name)}\""
-            buildConfigField "String", "VIP_BUY_DESC", VIP_BUY_DESC
-            for (int i = 0; i < fieldKeys.length; i++) {
-                buildConfigField("String", fieldKeys[i], "\"${fieldKeyValue[fieldKeys[i]]}\"")
-            }
-            buildConfigField "boolean", "offline", rootProject.ext.android.offline
-            dimension "market"
-        }
-
-        huawei {
-            manifestPlaceholders = [
-                    UMENG_CHANNEL_VALUE: "huawei",
-                    UMENG_CHANNEL_KEY  : rootProject.ext.autoConfig.APP_UMENG_KEY,
-                    APP_ICON           : appIconPrefix,
-                    APP_NAME           : getTargetConfig(appNamePrefix, name),
-                    PRIVACY_URL        : getTargetConfig(privacyPrefix, name),
-                    COMPANY_NAME       : getTargetConfig(companyPrefix, name),
-                    PAY_SCHEME_PREFIX  : RESOURCE_NAME,
-            ]
-            buildConfigField "String", "APP_NAME", "\"${getTargetConfig(appNamePrefix, name)}\""
-            buildConfigField "String", "PRIVACY_URL", "\"${getTargetConfig(privacyPrefix, name)}\""
-            buildConfigField "String", "COMPANY_NAME", "\"${getTargetConfig(companyPrefix, name)}\""
-            buildConfigField "String", "VIP_BUY_DESC", VIP_BUY_DESC
-            for (int i = 0; i < fieldKeys.length; i++) {
-                buildConfigField("String", fieldKeys[i], "\"${fieldKeyValue[fieldKeys[i]]}\"")
-            }
-            buildConfigField "boolean", "offline", rootProject.ext.android.offline
-            dimension "market"
-        }
-        other {
-            manifestPlaceholders = [
-                    UMENG_CHANNEL_VALUE: "other",
-                    UMENG_CHANNEL_KEY  : rootProject.ext.autoConfig.APP_UMENG_KEY,
-                    APP_ICON           : appIconPrefix,
-                    APP_NAME           : getTargetConfig(appNamePrefix, name),
-                    PRIVACY_URL        : getTargetConfig(privacyPrefix, name),
-                    COMPANY_NAME       : getTargetConfig(companyPrefix, name),
-                    PAY_SCHEME_PREFIX  : RESOURCE_NAME,
-            ]
-            buildConfigField "String", "APP_NAME", "\"${getTargetConfig(appNamePrefix, name)}\""
-            buildConfigField "String", "PRIVACY_URL", "\"${getTargetConfig(privacyPrefix, name)}\""
-            buildConfigField "String", "COMPANY_NAME", "\"${getTargetConfig(companyPrefix, name)}\""
-            buildConfigField "String", "VIP_BUY_DESC", VIP_BUY_DESC
-            for (int i = 0; i < fieldKeys.length; i++) {
-                buildConfigField("String", fieldKeys[i], "\"${fieldKeyValue[fieldKeys[i]]}\"")
-            }
-            buildConfigField "boolean", "offline", rootProject.ext.android.offline
-            dimension "market"
-        }
-        oppo {
-            manifestPlaceholders = [
-                    UMENG_CHANNEL_VALUE: "oppo",
-                    UMENG_CHANNEL_KEY  : rootProject.ext.autoConfig.APP_UMENG_KEY,
-                    APP_ICON           : appIconPrefix,
-                    APP_NAME           : getTargetConfig(appNamePrefix, name),
-                    PRIVACY_URL        : getTargetConfig(privacyPrefix, name),
-                    COMPANY_NAME       : getTargetConfig(companyPrefix, name),
-                    PAY_SCHEME_PREFIX  : RESOURCE_NAME,
-            ]
-            buildConfigField "String", "APP_NAME", "\"${getTargetConfig(appNamePrefix, name)}\""
-            buildConfigField "String", "PRIVACY_URL", "\"${getTargetConfig(privacyPrefix, name)}\""
-            buildConfigField "String", "COMPANY_NAME", "\"${getTargetConfig(companyPrefix, name)}\""
-            buildConfigField "String", "VIP_BUY_DESC", VIP_BUY_DESC
-            for (int i = 0; i < fieldKeys.length; i++) {
-                buildConfigField("String", fieldKeys[i], "\"${fieldKeyValue[fieldKeys[i]]}\"")
-            }
-            buildConfigField "boolean", "offline", rootProject.ext.android.offline
-            dimension "market"
-        }
-        vivo {
-            manifestPlaceholders = [
-                    UMENG_CHANNEL_VALUE: "vivo",
-                    UMENG_CHANNEL_KEY  : rootProject.ext.autoConfig.APP_UMENG_KEY,
-                    APP_ICON           : appIconPrefix,
-                    APP_NAME           : getTargetConfig(appNamePrefix, name),
-                    PRIVACY_URL        : getTargetConfig(privacyPrefix, name),
-                    COMPANY_NAME       : getTargetConfig(companyPrefix, name),
-                    PAY_SCHEME_PREFIX  : RESOURCE_NAME,
-            ]
-            buildConfigField "String", "APP_NAME", "\"${getTargetConfig(appNamePrefix, name)}\""
-            buildConfigField "String", "PRIVACY_URL", "\"${getTargetConfig(privacyPrefix, name)}\""
-            buildConfigField "String", "COMPANY_NAME", "\"${getTargetConfig(companyPrefix, name)}\""
-            buildConfigField "String", "VIP_BUY_DESC", VIP_BUY_DESC
-            for (int i = 0; i < fieldKeys.length; i++) {
-                buildConfigField("String", fieldKeys[i], "\"${fieldKeyValue[fieldKeys[i]]}\"")
-            }
-            buildConfigField "boolean", "offline", rootProject.ext.android.offline
-            dimension "market"
-        }
-
-        yyb {
-            manifestPlaceholders = [
-                    UMENG_CHANNEL_VALUE: "yyb",
-                    UMENG_CHANNEL_KEY  : rootProject.ext.autoConfig.APP_UMENG_KEY,
-                    APP_ICON           : appIconPrefix,
-                    APP_NAME           : getTargetConfig(appNamePrefix, name),
-                    PRIVACY_URL        : getTargetConfig(privacyPrefix, name),
-                    COMPANY_NAME       : getTargetConfig(companyPrefix, name),
-                    PAY_SCHEME_PREFIX  : RESOURCE_NAME,
-            ]
-            buildConfigField "String", "APP_NAME", "\"${getTargetConfig(appNamePrefix, name)}\""
-            buildConfigField "String", "PRIVACY_URL", "\"${getTargetConfig(privacyPrefix, name)}\""
-            buildConfigField "String", "COMPANY_NAME", "\"${getTargetConfig(companyPrefix, name)}\""
-            buildConfigField "String", "VIP_BUY_DESC", VIP_BUY_DESC
-            for (int i = 0; i < fieldKeys.length; i++) {
-                buildConfigField("String", fieldKeys[i], "\"${fieldKeyValue[fieldKeys[i]]}\"")
-            }
-            buildConfigField "boolean", "offline", rootProject.ext.android.offline
-            dimension "market"
-        }
-
-        honor {
-            manifestPlaceholders = [
-                    UMENG_CHANNEL_VALUE: "honor",
-                    UMENG_CHANNEL_KEY  : rootProject.ext.autoConfig.APP_UMENG_KEY,
-                    APP_ICON           : appIconPrefix,
-                    APP_NAME           : getTargetConfig(appNamePrefix, name),
-                    PRIVACY_URL        : getTargetConfig(privacyPrefix, name),
-                    COMPANY_NAME       : getTargetConfig(companyPrefix, name),
-                    PAY_SCHEME_PREFIX  : RESOURCE_NAME,
-            ]
-            buildConfigField "String", "APP_NAME", "\"${getTargetConfig(appNamePrefix, name)}\""
-            buildConfigField "String", "PRIVACY_URL", "\"${getTargetConfig(privacyPrefix, name)}\""
-            buildConfigField "String", "COMPANY_NAME", "\"${getTargetConfig(companyPrefix, name)}\""
-            buildConfigField "String", "VIP_BUY_DESC", VIP_BUY_DESC
-            for (int i = 0; i < fieldKeys.length; i++) {
-                buildConfigField("String", fieldKeys[i], "\"${fieldKeyValue[fieldKeys[i]]}\"")
-            }
-            buildConfigField "boolean", "offline", rootProject.ext.android.offline
-            dimension "market"
-        }
-
-        juliang {
-            manifestPlaceholders = [
-                    UMENG_CHANNEL_VALUE: "juliang",
-                    UMENG_CHANNEL_KEY  : rootProject.ext.autoConfig.APP_UMENG_KEY,
-                    APP_ICON           : appIconPrefix,
-                    APP_NAME           : getTargetConfig(appNamePrefix, name),
-                    PRIVACY_URL        : getTargetConfig(privacyPrefix, name),
-                    COMPANY_NAME       : getTargetConfig(companyPrefix, name),
-                    PAY_SCHEME_PREFIX  : RESOURCE_NAME,
-            ]
-            buildConfigField "String", "APP_NAME", "\"${getTargetConfig(appNamePrefix, name)}\""
-            buildConfigField "String", "PRIVACY_URL", "\"${getTargetConfig(privacyPrefix, name)}\""
-            buildConfigField "String", "COMPANY_NAME", "\"${getTargetConfig(companyPrefix, name)}\""
-            buildConfigField "String", "VIP_BUY_DESC", VIP_BUY_DESC
-            for (int i = 0; i < fieldKeys.length; i++) {
-                buildConfigField("String", fieldKeys[i], "\"${fieldKeyValue[fieldKeys[i]]}\"")
-            }
-            buildConfigField "boolean", "offline", rootProject.ext.android.offline
-            dimension "market"
-        }
-
-        kuaishou {
-            manifestPlaceholders = [
-                    UMENG_CHANNEL_VALUE: "kuaishou",
-                    UMENG_CHANNEL_KEY  : rootProject.ext.autoConfig.APP_UMENG_KEY,
-                    APP_ICON           : appIconPrefix,
-                    APP_NAME           : getTargetConfig(appNamePrefix, name),
-                    PRIVACY_URL        : getTargetConfig(privacyPrefix, name),
-                    COMPANY_NAME       : getTargetConfig(companyPrefix, name),
-                    PAY_SCHEME_PREFIX  : RESOURCE_NAME,
-            ]
-            buildConfigField "String", "APP_NAME", "\"${getTargetConfig(appNamePrefix, name)}\""
-            buildConfigField "String", "PRIVACY_URL", "\"${getTargetConfig(privacyPrefix, name)}\""
-            buildConfigField "String", "COMPANY_NAME", "\"${getTargetConfig(companyPrefix, name)}\""
-            buildConfigField "String", "VIP_BUY_DESC", VIP_BUY_DESC
-            for (int i = 0; i < fieldKeys.length; i++) {
-                buildConfigField("String", fieldKeys[i], "\"${fieldKeyValue[fieldKeys[i]]}\"")
-            }
-            buildConfigField "boolean", "offline", rootProject.ext.android.offline
-            dimension "market"
-        }
-
-        bdyx {
-            manifestPlaceholders = [
-                    UMENG_CHANNEL_VALUE: "bdyx",
-                    UMENG_CHANNEL_KEY  : rootProject.ext.autoConfig.APP_UMENG_KEY,
-                    APP_ICON           : appIconPrefix,
-                    APP_NAME           : getTargetConfig(appNamePrefix, name),
-                    PRIVACY_URL        : getTargetConfig(privacyPrefix, name),
-                    COMPANY_NAME       : getTargetConfig(companyPrefix, name),
-                    PAY_SCHEME_PREFIX  : RESOURCE_NAME,
-            ]
-            buildConfigField "String", "APP_NAME", "\"${getTargetConfig(appNamePrefix, name)}\""
-            buildConfigField "String", "PRIVACY_URL", "\"${getTargetConfig(privacyPrefix, name)}\""
-            buildConfigField "String", "COMPANY_NAME", "\"${getTargetConfig(companyPrefix, name)}\""
-            buildConfigField "String", "VIP_BUY_DESC", VIP_BUY_DESC
-            for (int i = 0; i < fieldKeys.length; i++) {
-                buildConfigField("String", fieldKeys[i], "\"${fieldKeyValue[fieldKeys[i]]}\"")
-            }
-            buildConfigField "boolean", "offline", rootProject.ext.android.offline
-            dimension "market"
-        }
-
-        txgg {
-            manifestPlaceholders = [
-                    UMENG_CHANNEL_VALUE: "txgg",
-                    UMENG_CHANNEL_KEY  : rootProject.ext.autoConfig.APP_UMENG_KEY,
-                    APP_ICON           : appIconPrefix,
-                    APP_NAME           : getTargetConfig(appNamePrefix, name),
-                    PRIVACY_URL        : getTargetConfig(privacyPrefix, name),
-                    COMPANY_NAME       : getTargetConfig(companyPrefix, name),
-                    PAY_SCHEME_PREFIX  : RESOURCE_NAME,
-            ]
-            buildConfigField "String", "APP_NAME", "\"${getTargetConfig(appNamePrefix, name)}\""
-            buildConfigField "String", "PRIVACY_URL", "\"${getTargetConfig(privacyPrefix, name)}\""
-            buildConfigField "String", "COMPANY_NAME", "\"${getTargetConfig(companyPrefix, name)}\""
-            buildConfigField "String", "VIP_BUY_DESC", VIP_BUY_DESC
-            for (int i = 0; i < fieldKeys.length; i++) {
-                buildConfigField("String", fieldKeys[i], "\"${fieldKeyValue[fieldKeys[i]]}\"")
-            }
-            buildConfigField "boolean", "offline", rootProject.ext.android.offline
-            dimension "market"
-        }
-    }
-
-    androidJunkCode {
-        def config = {
-            //变体名称，如果没有设置productFlavors就是buildType名称，如果有设置productFlavors就是flavor+buildType，例如（freeRelease、proRelease）
-            packageBase = CREATE_PACKAGE_NAME //生成java类根包名
-            packageCount = 60 //生成包数量
-            activityCountPerPackage = 20 //每个包下生成Activity类数量
-            excludeActivityJavaFile = false
-            //是否排除生成Activity的Java文件,默认false(layout和写入AndroidManifest.xml还会执行)，主要用于处理类似神策全埋点编译过慢问题
-            otherCountPerPackage = 100  //每个包下生成其它类的数量
-            methodCountPerClass = 40  //每个类下生成方法数量
-            resPrefix = RESOURCE_NAME //生成的layout、drawable、string等资源名前缀
-            drawableCount = 500  //生成drawable资源数量
-            stringCount = 500  //生成string数量
-        }
-
-        //默认所有渠道都加 debug包不加入
-        variantConfig {
-            //有渠道不想加入的 注释掉就行
-            huaweiRelease config
-            otherRelease config
-            xiaomiRelease config
-            yybRelease config
-            vivoRelease config
-            oppoRelease config
-            honorRelease config
-            juliangRelease config
-            kuaishouRelease config
-            bdyxRelease config
-            txggRelease config
-        }
-    }
-
-    namespace 'com.fenghuajueli.moduledev'
-
     buildFeatures {
+        viewBinding true
         buildConfig = true
     }
 
-    applicationVariants.all { variant ->
-        if (!file(APK_OUT_PATH).exists()) {
-            file(APK_OUT_PATH).mkdirs()
-        }
-        variant.outputs.all {
-            String channelName = variant.productFlavors[0].name
-            outputFileName = "${getTargetConfig(appNamePrefix, channelName)}_${channelName}_${variant.versionName}_${buildType.name}_${variant.versionCode}.apk"
-        }
-        // 服务端打包，把apk拷贝到指定目录
-        if (!IS_LOCAL_BUILD) {
-            variant.assembleProvider.configure {
-                it.doLast {
-                    variant.outputs.all {
-                        try {
-                            //将编译好的apk 复制到目标目录
-                            copy {
-                                from outputFile
-                                into APK_OUT_PATH
-                                include '**/*.apk'
-                            }
-                        } catch (Exception e) {
-                            e.printStackTrace()
-                        }
-                    }
-                }
-            }
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt',
+                         'META-INF/license.txt', 'META-INF/NOTICE', 'META-INF/NOTICE.txt',
+                         'META-INF/notice.txt', 'META-INF/ASL2.0', 'META-INF/*.kotlin_module']
         }
     }
 }
 
 dependencies {
-    api project(path: ':module_host')
+    implementation project(path: ':module_host')
+    implementation project(path: ':lib_base')
+    implementation project(path: ':lib_stubs')
+
     implementation rootProject.ext.library.aRouteApi
     kapt rootProject.ext.library.aRouteCompiler
-    debugImplementation rootProject.ext.library.leakcanary
-    implementation 'com.tencent.bugly:crashreport:latest.release'
+
+    // Google Play Services
+    implementation 'com.google.android.gms:play-services-ads:23.0.0'
+    implementation 'com.android.billingclient:billing:7.0.0'
+
+    // Firebase
+    implementation platform('com.google.firebase:firebase-bom:33.0.0')
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-crashlytics'
 }

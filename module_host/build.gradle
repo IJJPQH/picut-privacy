@@ -1,56 +1,19 @@
-def isModule = isModuleHost.toBoolean()
-
-if (isModule) {
-    apply plugin: 'com.android.application'
-} else {
-    apply plugin: 'com.android.library'
+plugins {
+    id 'com.android.library'
+    id 'kotlin-android'
+    id 'kotlin-kapt'
 }
-
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-kapt'
-apply plugin: 'kotlin-parcelize'
 
 android {
     namespace 'com.fenghuajueli.module_host'
 
-    compileSdk rootProject.ext.android.compileSdkVersion
+    compileSdk 34
 
     defaultConfig {
-        if (isModule) {
-            applicationId "com.fenghuajueli.module_host"
-        }
-        minSdkVersion rootProject.ext.android.minSdkVersion
-        targetSdkVersion rootProject.ext.android.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
-
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        consumerProguardFiles "consumer-rules.pro"
-
-
-        sourceSets {
-            main {
-                if (isModule) {
-                    manifest.srcFile 'src/main/buildToApp/AndroidManifest.xml'
-                } else {
-                    manifest.srcFile 'src/main/buildToLib/AndroidManifest.xml'
-                }
-            }
-        }
-
-        kapt {
-            arguments {
-                arg("AROUTER_MODULE_NAME", project.getName())
-            }
-        }
+        minSdk 26
+        targetSdk 34
     }
 
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -62,12 +25,9 @@ android {
 }
 
 dependencies {
-    api project(path: ':module_user')
-    api project(path: ':module_home')
+    api project(path: ':module_route')
     api project(path: ':lib_base')
 
-    api "com.aijianji.lib:permission_ui:${rootProject.ext.ajjLibVersion.ajj_permission_ui}"
-    implementation rootProject.ext.library.aRouteApi
-    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-    kapt rootProject.ext.library.aRouteCompiler
+
+
 }

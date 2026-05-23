@@ -1,0 +1,8 @@
+println "Java: " + System.getProperty('java.version')
+println "Gradle: " + gradle.gradleVersion
+
+// Check if ext is accessible
+afterEvaluate {
+    println "library keys: " + project.ext.library.keySet()
+    println "kotlin dep: " + project.ext.library.kotlin
+}

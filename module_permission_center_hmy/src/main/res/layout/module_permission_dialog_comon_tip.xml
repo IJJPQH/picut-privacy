@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="287dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/module_permission_shape_round8">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="45dp"
+        android:text="隐私政策授权撤销"
+        android:textColor="@color/privacy_permission_dialog_text_color"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvContent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginEnd="16dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="      尊敬的用户您好，您正在撤销隐私政策同意授权，如您确认撤销，在点击确认后我们会停止对您提供APP的相关服务并退出APP，撤销同意后若再次需要使用APP，您重新打开APP重新同意授权即可。"
+        android:textColor="@color/privacy_permission_dialog_text_content_color"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+    <TextView
+        android:id="@+id/tvConfirm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="确认"
+        android:textColor="#9D9D9D"
+        android:minWidth="119dp"
+        android:minHeight="44dp"
+        app:layout_constrainedHeight="true"
+        app:layout_constrainedWidth="true"
+        android:background="@drawable/module_permission_shape_round4"
+        android:backgroundTint="#EEEEEE"
+        android:textSize="18sp"
+        app:layout_constraintEnd_toStartOf="@id/tvCancel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvCancel" />
+
+    <TextView
+        android:id="@+id/tvCancel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="54dp"
+        android:layout_marginBottom="25dp"
+        android:gravity="center"
+        android:text="取消"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:minWidth="119dp"
+        android:minHeight="44dp"
+        app:layout_constrainedHeight="true"
+        app:layout_constrainedWidth="true"
+        android:background="@drawable/module_permission_shape_round4"
+        android:backgroundTint="#367FFA"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvConfirm"
+        app:layout_constraintTop_toBottomOf="@id/tvContent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

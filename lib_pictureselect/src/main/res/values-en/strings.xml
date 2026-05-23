@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="select_tab_all">All Media</string>
+    <string name="select_tab_video">Video</string>
+    <string name="select_tab_photo">Photo</string>
+
+    <string name="select_count_photo_tips">At least select %1$d material</string>
+
+    <string name="select_can_count_photo_tips">Optional %1$d </string>
+
+    <string name="btn_make_video_dialog_tips">Optimizing material %1$d </string>
+
+    <string name="select_count_small_mincount">Please select at least %1$d material</string>
+
+    <string name="go_start_make">import</string>
+
+    <string name="video_make_progress">视频合成中进度%1$d当前第%2$d个总共%3$d个</string>
+
+    <string name="video_export_progress">视频导出中：%s</string>
+
+    <string name="select_ratio_title">Select Ratio</string>
+
+    <string name="select_ratio_landscape">Landscape</string>
+    <string name="select_ratio_portrait">Portrait</string>
+
+    <string name="share_tips">Share To</string>
+
+
+    <string name="max_count_tips">Maximum number of selections reached</string>
+
+    <string name="material_select_error">select error，please retry！</string>
+
+    <string name="material_stock_video_name">Stock Video</string>
+
+    <string name="media_size">Real size</string>
+    <string name="media_dpi">Dpi</string>
+
+    <string name="material_nodata_tips_btn_name">There is no material available. Try reloading it</string>
+
+    <string name="material_download_error">Download failed, please try again</string>
+
+    <string name="material_download_success">Download Success</string>
+
+    <string name="material_download_file">Downloading</string>
+
+    <string name="material_ratio_cancel">Cancel</string>
+    <string name="material_ratio_determine">Determine</string>
+    <string name="picsel_allow_album_perm">Please allow media permission.</string>
+    <string name="picsel_allow_storage_perm">Please allow storage permission.</string>
+</resources>

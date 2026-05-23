@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--隐私设置页面背景颜色-->
+    <color name="privacy_setting_bg_color">#030303</color>
+    <!--隐私设置页面标题颜色-->
+    <color name="privacy_setting_title_color">#FFFFFF</color>
+    <!--隐私设置页面文字颜色-->
+    <color name="privacy_setting_text_color">#FFFFFF</color>
+    <!--隐私设置页面间隔线颜色-->
+    <color name="privacy_setting_viewLine_color">#030303</color>
+
+    <!--隐私底部弹窗背景颜色-->
+    <color name="privacy_setting_bottom_bg_color">#282828</color>
+    <!--隐私底部弹窗文字颜色-->
+    <color name="privacy_setting_bottom_text_color">#FFFFFF</color>
+    <!--隐私底部弹窗内容颜色-->
+    <color name="privacy_setting_bottom_context_color">#999999</color>
+
+    <!--隐私政策撤销弹窗背景颜色-->
+    <color name="privacy_permission_dialog_bg_color">#262628</color>
+    <!--隐私政策撤销弹窗文本颜色-->
+    <color name="privacy_permission_dialog_text_color">#FFFFFF</color>
+    <!--隐私政策撤销弹窗内容颜色-->
+    <color name="privacy_permission_dialog_text_content_color">#8C8C8C</color>
+
+    <!--个人信息浏览与导出页面背景颜色-->
+    <color name="act_user_info_bg_color">#030303</color>
+    <!--个人信息浏览与导出页面文字颜色-->
+    <color name="act_user_info_text_color">#FFFFFF</color>
+    <!--个人信息浏览与列表背景颜色-->
+    <color name="act_user_info_recycler_bg_color">#282828</color>
+
+</resources>

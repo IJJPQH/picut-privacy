@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dialogRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:background="@drawable/dialog_bg"
+    android:orientation="vertical">
+
+
+    <ImageView
+        android:id="@+id/ivClose"
+        android:layout_width="25dp"
+        android:layout_height="25dp"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginHorizontal="16dp"
+        android:padding="5dp"
+        android:src="@drawable/icon_shutdown_01" />
+
+
+    <TextView
+        android:id="@+id/tvConfirm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="20dp"
+        android:layout_toStartOf="@id/ivClose"
+        android:background="@drawable/shape_confirm_btn_bgs"
+        android:gravity="center"
+        android:paddingHorizontal="7dp"
+        android:paddingVertical="3dp"
+        android:text="去开启"
+        android:textColor="#ffffff"
+        android:textSize="10sp" />
+
+    <TextView
+        android:id="@+id/tvContent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="20dp"
+        android:layout_toStartOf="@id/tvConfirm"
+        android:paddingVertical="10dp"
+        android:text="该功能需要相机权限才可正常运行，用于照片"
+        android:textColor="@color/dialog_title_color"
+        android:textSize="12sp" />
+
+
+</RelativeLayout>

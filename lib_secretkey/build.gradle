@@ -1,0 +1,78 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-android'
+    id 'kotlin-kapt'
+    id 'kotlin-parcelize'
+    id 'maven-publish'
+}
+
+ext {
+    // artifactId
+    aarId = 'secretkyutil'
+    aarDescription = '秘钥工具'
+    // snapshot version use x.x.x-snapshot, release version use x.x.x
+    versionName = rootProject.ext.ajjLibVersion.secretkyutil
+    // 默认 false, true 代表推远程maven仓
+    publishToServer = true
+    // 基础组件为GROUP_LIB UI组件为GROUP_UI 模块组件为GROUP_MODULE
+    groupID = GROUP_ANDROID_LIB
+    // aar local path
+    localPath = '../repo'
+}
+
+def isUpgradeToMaven = true
+if (isUpgradeToMaven) {
+    apply from: "../nexus_maven_push.gradle"
+}
+
+android {
+    namespace 'com.sy.lib_secretkey'
+    compileSdk rootProject.ext.android.compileSdkVersion
+
+    defaultConfig {
+        minSdkVersion rootProject.ext.android.minSdkVersion
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    repositories {
+        flatDir {
+            dirs 'libs'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation files('libs/sun.misc.jar')
+    implementation rootProject.ext.library.retrofit
+    implementation rootProject.ext.library.okhttp
+    implementation rootProject.ext.library.okhttp_log_interceptor
+    implementation rootProject.ext.library.utilcodex
+    api rootProject.ext.library.kotlin
+    api rootProject.ext.library.kotlincoroutines
+    api rootProject.ext.library.corektx
+    api rootProject.ext.library.lifecycleruntime
+    api rootProject.ext.library.gson
+    api rootProject.ext.library.convertergson
+    api "androidx.datastore:datastore-preferences:1.0.0"
+
+}

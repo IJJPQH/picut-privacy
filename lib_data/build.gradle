@@ -1,0 +1,62 @@
+apply plugin: 'com.android.library'
+apply plugin: 'org.greenrobot.greendao'
+apply plugin: 'maven-publish'
+apply plugin: 'com.kezong.fat-aar'
+
+ext {
+    // artifactId
+    aarId='data'
+    aarDescription = 'aijianji data component'
+    // snapshot version use x.x.x-snapshot, release version use x.x.x
+    versionName = rootProject.ext.ajjLibVersion.ajj_data
+    // 默认 false, true 代表推远程maven仓
+    publishToServer = true
+    // 基础组件为GROUP_LIB UI组件为GROUP_UI 模块组件为GROUP_MODULE
+    groupID = GROUP_LIB
+    // aar local path
+    localPath = '../repo'
+}
+
+def isUpgradeToMaven = true
+if (isUpgradeToMaven) {
+    apply from: "../nexus_maven_push.gradle"
+}
+
+android {
+    compileSdkVersion rootProject.ext.android.compileSdkVersion
+
+    defaultConfig {
+        minSdkVersion rootProject.ext.android.minSdkVersion
+        targetSdkVersion rootProject.ext.android.targetSdkVersion
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    greendao {
+        // 指定数据库schema版本号，迁移等操作会用到
+        schemaVersion 1
+    }
+
+    namespace 'com.fenghuajueli.lib_data'
+
+}
+
+dependencies {
+    embed project(path: ":lib_data:libs:ossutil_aar")
+    api rootProject.ext.library.greendao
+    api rootProject.ext.library.gson
+    implementation 'com.aliyun.dpa:oss-android-sdk:2.9.13'
+}

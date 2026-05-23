@@ -1,0 +1,71 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-android'
+    id 'kotlin-kapt'
+    id 'kotlin-parcelize'
+    id 'maven-publish'
+}
+
+ext {
+    // artifactId
+    aarId = 'cloud-component-record'
+    aarDescription = '云组件使用记录上传'
+    // snapshot version use x.x.x-snapshot, release version use x.x.x
+    versionName = '1.0.1'
+    // 默认 false, true 代表推远程maven仓
+    publishToServer = true
+    // 基础组件为GROUP_LIB UI组件为GROUP_UI 模块组件为GROUP_MODULE
+    groupID = GROUP_LIB
+    // aar local path
+    localPath = '../repo'
+}
+
+def isUpgradeToMaven = true
+if (isUpgradeToMaven) {
+    apply from: "../nexus_maven_push.gradle"
+}
+
+android {
+    namespace 'com.sy.component_record'
+    compileSdk rootProject.ext.android.compileSdkVersion
+
+    defaultConfig {
+        minSdkVersion rootProject.ext.android.minSdkVersion
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+
+    implementation rootProject.ext.library.retrofit
+    implementation rootProject.ext.library.convertergson
+    implementation rootProject.ext.library.okhttp_log_interceptor
+}

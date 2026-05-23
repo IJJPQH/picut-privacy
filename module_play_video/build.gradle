@@ -1,0 +1,103 @@
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-kapt'
+apply plugin: 'maven-publish'
+apply plugin: 'org.jetbrains.kotlin.android'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
+ext {
+    // artifactId
+    aarId = 'playerx'
+    aarDescription = 'player utils, include play video'
+    // snapshot version use x.x.x-snapshot, release version use x.x.x
+    versionName = rootProject.ext.ajjLibVersion.ajj_playerx
+    // 默认 false, true 代表推远程maven仓
+    publishToServer = true
+    // 基础组件为GROUP_LIB UI组件为GROUP_UI 模块组件为GROUP_MODULE
+    groupID = GROUP_LIB
+    // aar local path
+    localPath = '../repo'
+}
+
+def isUpgradeToMaven = true
+if (isUpgradeToMaven) {
+    apply from: "../nexus_maven_push.gradle"
+}
+
+android {
+    compileSdk rootProject.ext.android.compileSdkVersion
+
+    defaultConfig {
+        minSdkVersion rootProject.ext.android.minSdkVersion
+        targetSdkVersion rootProject.ext.android.targetSdkVersion
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        sourceSets {
+            main {
+                manifest.srcFile 'src/main/buildToLib/AndroidManifest.xml'
+            }
+        }
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = [AROUTER_MODULE_NAME: project.getName()]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        viewBinding true
+        compose true
+    }
+
+    namespace 'com.ijianji.module_play_video'
+}
+
+dependencies {
+    implementation rootProject.ext.ajjLibs.ijjCore
+    implementation rootProject.ext.library.aRouteApi
+    kapt rootProject.ext.library.aRouteCompiler
+    implementation rootProject.ext.library.appcompat
+    implementation("androidx.media3:media3-exoplayer:1.4.0")
+    implementation("androidx.media3:media3-ui:1.4.0")
+
+    //compose依赖
+    def composeBom = platform(rootProject.ext.library.composeBom)
+    api composeBom
+    androidTestApi composeBom
+    api rootProject.ext.library.composeMaterial3
+    api rootProject.ext.library.composePreview
+    debugApi rootProject.ext.library.composePreviewDebug
+    api rootProject.ext.library.composeActivity
+    api rootProject.ext.library.composeLivedata
+    api rootProject.ext.library.composeWindow
+    api rootProject.ext.library.composeUiUtil
+    api rootProject.ext.library.composeUiUnit
+    api rootProject.ext.library.composeCoil
+    api rootProject.ext.library.lifecycleviewmodelc
+    api rootProject.ext.library.lifecycleruntimec
+    api rootProject.ext.library.composeConstraintlayout
+    api rootProject.ext.library.composeViewbinding
+}

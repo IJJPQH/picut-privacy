@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <declare-styleable name="SuperLineBotton">
+        <attr name="title" format="string" />
+        <attr name="lefticon" format="reference" />
+        <attr name="showBottomLine" format="boolean" />
+        <attr name="rightTips" format="string" />
+        <attr name="showRightTips" format="boolean" />
+        <attr name="showRightEnterIcon" format="boolean" />
+        <attr name="titleIsBold" format="boolean" />
+        <attr name="sl_titleColor" format="color" />
+        <attr name="sl_rightIcon" format="reference" />
+
+
+    </declare-styleable>
+
+    <declare-styleable name="SelfAdaptionImageView">
+        <attr name="WidthRatio" format="integer" />
+        <attr name="HeightRatio" format="integer" />
+        <attr name="IvBenchmark">
+            <!--以高为准来计算-->
+            <enum name="height" value="1" />
+            <!--以宽为准来计算-->
+            <enum name="width" value="0" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="SelfAdaptionRelativeLayoutView">
+        <attr name="RWidthRatio" format="integer" />
+        <attr name="RHeightRatio" format="integer" />
+        <attr name="RBenchmark">
+            <!--以高为准来计算-->
+            <enum name="height" value="1" />
+            <!--以宽为准来计算-->
+            <enum name="width" value="0" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="MyActionBar">
+        <attr name="batTitle" format="string" />
+        <attr name="barlefticon" format="reference" />
+        <attr name="righticon" format="reference" />
+        <attr name="rightmenuname" format="string" />
+        <attr name="rightmenuname_color" format="color|reference" />
+        <attr name="title_color" format="color|reference" />
+        <attr name="action_bar_background" format="color|reference" />
+        <attr name="show_left_icon" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="CodeEditText">
+        <attr name="strokeLength" format="integer" />
+        <attr name="strokeWidth" format="dimension" />
+        <attr name="strokeHeight" format="dimension" />
+        <attr name="strokePadding" format="dimension" />
+        <attr name="strokeBackground" format="reference" />
+    </declare-styleable>
+
+
+    <declare-styleable name="VerificationCodeInput">
+        <attr name="box" format="integer" />
+        <attr name="child_h_padding" format="dimension" />
+        <attr name="child_v_padding" format="dimension" />
+        <attr name="child_width" format="dimension" />
+        <attr name="child_height" format="dimension" />
+        <attr name="padding" format="dimension" />
+        <attr name="box_bg_focus" format="reference" />
+        <attr name="box_bg_normal" format="reference" />
+        <attr name="inputType" format="string" />
+    </declare-styleable>
+
+    <declare-styleable name="RoundImageView">
+        <attr name="x_radius" format="dimension" />
+        <attr name="y_radius" format="dimension" />
+
+        <attr name="enableLeftTop" format="boolean" />
+        <attr name="enableLeftBottom" format="boolean" />
+        <attr name="enableRightTop" format="boolean" />
+        <attr name="enableRightBottom" format="boolean" />
+    </declare-styleable>
+
+    <!--自定义空提示的view-->
+    <declare-styleable name="BaseTipsView">
+        <!--按钮的名字-->
+        <attr name="bt_tips_btn_name" format="string" />
+        <attr name="bt_tips_title" format="string" />
+        <attr name="bt_tips_desc" format="string" />
+        <attr name="bt_show_img" format="boolean" />
+        <attr name="bt_tips_img_src" format="reference" />
+    </declare-styleable>
+</resources>

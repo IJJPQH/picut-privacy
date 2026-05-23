@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-kapt'
+    id 'maven-publish'
+}
+
+ext {
+    // artifactId
+    aarId='recyclerx'
+    aarDescription = 'recyclerx utils, include recyclerx tool'
+    // snapshot version use x.x.x-snapshot, release version use x.x.x
+    versionName = rootProject.ext.ajjLibVersion.ajj_recyclerx
+    // 默认 false, true 代表推远程maven仓
+    publishToServer = true
+    // 基础组件为GROUP_LIB UI组件为GROUP_UI 模块组件为GROUP_MODULE
+    groupID = GROUP_LIB
+    // aar local path
+    localPath = '../repo'
+}
+
+def isUpgradeToMaven = true
+if (isUpgradeToMaven) {
+    apply from: "../nexus_maven_push.gradle"
+}
+
+android {
+    namespace 'com.ll.lib_recyclerx'
+    compileSdk rootProject.ext.android.compileSdkVersion
+
+    defaultConfig {
+        minSdk rootProject.ext.android.minSdkVersion
+        targetSdk rootProject.ext.android.targetSdkVersion
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    implementation rootProject.ext.library.corektx
+    implementation rootProject.ext.library.recyclerview
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+}

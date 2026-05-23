@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" >
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <application>
+        <activity
+            android:name=".activity.PlayVideoActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/BasePictureAppTheme" />
+        <activity
+            android:name=".activity.MaterialPreviewActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/BasePictureAppTheme" />
+        <activity
+            android:name=".activity.PictureSelectActivity"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTask"
+            android:theme="@style/BasePictureAppTheme" />
+
+        <provider
+            android:name=".utils.PicFileProvider"
+            android:authorities="${applicationId}.fileProvider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/picture_module_file_paths" />
+        </provider>
+    </application>
+
+</manifest>

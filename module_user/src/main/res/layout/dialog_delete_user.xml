@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rlContainer"
+    android:layout_width="310dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/user_bg_round12"
+    android:paddingBottom="20dp">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="29dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="注销账号告知"
+        android:textColor="@color/logoutPopupTitleTextColor"
+        android:textSize="18dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="27dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="15dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="为了保障您的账户安全，请阅读账户注销的影响：\n
+1.账号注销不是退出登陆，注销后不可恢复。\n
+2.当您选择注销账号时，您的所有私有数据包括会员权益、将被不可恢复。\n
+3.因您注销帐号造成的会员权益损失，由用户个人承担。"
+        android:textColor="@color/logoutPopupContentTextColor"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+
+    <TextView
+        android:id="@+id/btnCancel"
+        android:layout_width="130dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="53dp"
+        android:background="@mipmap/user_btn_refused_01"
+        android:gravity="center"
+        android:text="注销账号"
+        android:textColor="@color/logoutPopupLeftTextColor"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/btnConfirm"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textView2" />
+
+
+    <TextView
+        android:id="@+id/btnConfirm"
+        android:layout_width="130dp"
+        android:layout_height="50dp"
+        android:background="@mipmap/user_btn_confirm_01"
+        android:gravity="center"
+        android:text="不注销了"
+        android:textColor="@color/logoutPopupRightTextColor"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btnCancel"
+        app:layout_constraintTop_toTopOf="@id/btnCancel" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

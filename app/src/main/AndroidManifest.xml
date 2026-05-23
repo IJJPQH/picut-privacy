@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+<!--    android:label="${APP_NAME}-->
+    <application
+        android:name=".MyApplication"
+        android:icon="${APP_ICON}"
+        android:label="${APP_NAME}"
+        android:roundIcon="${APP_ICON}"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_config"
+        android:usesCleartextTraffic="true"
+        tools:replace="android:allowBackup,android:label,android:theme,android:networkSecurityConfig"
+        android:allowBackup="false"
+        android:theme="@style/BaseAppTheme">
+
+        <!-- 记得替换为自己app的key-->
+        <meta-data
+            android:name="UMENG_APPKEY"
+            android:value="${UMENG_CHANNEL_KEY}" />
+
+        <meta-data
+            android:name="UMENG_CHANNEL"
+            android:value="${UMENG_CHANNEL_VALUE}" />
+
+    </application>
+
+</manifest>

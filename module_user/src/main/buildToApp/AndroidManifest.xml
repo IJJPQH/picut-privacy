@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.fenghuajueli.module_user">
+
+    <application
+        android:icon="@mipmap/user_icon_alipaypayment"
+        android:label="@string/user_module_name"
+        android:supportsRtl="true"
+        android:theme="@style/BaseAppTheme"
+        tools:replace="android:label">
+
+        <activity
+            android:name="com.fenghuajueli.module_user.activity.bindphone.BindPhoneActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.fenghuajueli.module_user.activity.vip.OpenVipActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.fenghuajueli.module_user.activity.setting.UserSettingActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.fenghuajueli.module_user.activity.forget.ForgetPasswordActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.fenghuajueli.module_user.activity.register.RegisterActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.fenghuajueli.module_user.activity.login.LoginActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.fenghuajueli.module_user.activity.userinfo.UserInfoActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.fenghuajueli.module_user.activity.delete.DeleteAccountActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" /> <!-- 微信支付 begin -->
+        <activity
+            android:name="com.fenghuajueli.module_user.wxapi.WXPaymentActivity"
+            android:launchMode="singleTop"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity-alias
+            android:name="${applicationId}.wxapi.WXPayEntryActivity"
+            android:exported="true"
+            android:targetActivity="com.fenghuajueli.module_user.wxapi.WXPaymentActivity" /> <!-- 微信支付 end -->
+        <!-- 微信登录分享 begin -->
+        <activity
+            android:name="${applicationId}.wxapi.WXEntryActivity"
+            android:launchMode="singleTop"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+
+</manifest>

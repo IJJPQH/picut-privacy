@@ -1,0 +1,100 @@
+pluginManagement {
+    repositories {
+        maven { url uri("./repo") }
+        //公司maven私服
+        maven {
+            url "https://packages.aliyun.com/maven/repository/2059818-release-mYrrDg/"
+            credentials {
+                username '611dcf0c1069a2b099fef257'
+                password 'BSYRFZsTXZv4'
+            }
+        }
+        maven { url "https://maven.aliyun.com/repository/public" }
+        maven { url "https://maven.aliyun.com/repository/google" }
+        maven { url "https://maven.aliyun.com/repository/gradle-plugin" }
+        //GroMore SDK依赖
+        maven { url "https://artifact.bytedance.com/repository/pangle" }
+        //topon 广告
+        maven {
+            url "https://jfrog.takuad.com/artifactory/china_sdk"
+        }
+        maven { url 'https://jitpack.io' }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        maven { url uri("./repo") }
+        //公司maven私服
+        maven {
+            url "https://packages.aliyun.com/maven/repository/2059818-release-mYrrDg/"
+            credentials {
+                username '611dcf0c1069a2b099fef257'
+                password 'BSYRFZsTXZv4'
+            }
+        }
+        maven { url "https://maven.aliyun.com/repository/public" }
+        maven { url "https://maven.aliyun.com/repository/google" }
+        maven { url "https://maven.aliyun.com/repository/gradle-plugin" }
+        //GroMore SDK依赖
+        maven { url "https://artifact.bytedance.com/repository/pangle" }
+        //topon 广告
+        maven {
+            url "https://jfrog.takuad.com/artifactory/china_sdk"
+        }
+        maven { url 'https://jitpack.io' }
+        google()
+        mavenCentral()
+    }
+}
+
+include ':app'
+rootProject.name = "ModuleDev"
+include ':module_host'
+include ':module_home'
+//include ':lib_res'
+include ':module_route'
+include ':module_user'
+include ':lib_base'
+
+//云仓库组件
+//include ':lib_filex'
+//include ':lib_paysdk'
+include ':lib_permission'
+include ':lib_pictureselect'
+include ':lib_recyclerx'
+//include ':lib_Statistics'
+//include ':lib_data'
+//include ':lib_data:libs:ossutil_aar'
+
+//广告库
+include ':module_ad_switch_manager'
+include ':lib_base_ad'
+include ':lib_topon_ad'
+include ':lib_csj_ad'
+include ':lib_gdt_ad'
+include ':lib_kuaishou_ad'
+
+include ':lib_user_core'
+//include ':module_permission_center_hmy'
+include ':module_play_video'
+// 扩展组件
+//include ':ext_ossutil'
+//include ':ext_comutil'
+include ':ext_aar_to_maven'
+
+include ':lib_base_core'
+include ':lib_base_switch'
+include ':lib_onekeylogin'
+include ':lib_article'
+include ':lib_location'
+include ':lib_secretkey'
+include ':module_route_comm'
+include ':lib_route'
+include ':lib_cloud_component_record'
+include ':lib_activity_embedding'
+include ':lib_slider'

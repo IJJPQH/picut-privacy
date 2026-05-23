@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.fenghuajueli.module_user">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+
+        <!-- 微信支付SDK -->
+        <package android:name="com.tencent.mm" />
+        <!-- 支付宝支付SDK -->
+        <package android:name="com.eg.android.AlipayGphone" />
+    </queries>
+
+    <application android:supportsRtl="true">
+        <activity
+            android:name=".ui.helpcenter.HelpCenterActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.helpcenter.ProblemGuidanceActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.helpcenter.HelpDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.helpcenter.HelpContentActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.refund.RefundActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.bindphone.BindPhoneActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.vip.OpenVipActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="www.${PAY_SCHEME_PREFIX}pay.com"
+                    android:scheme="${PAY_SCHEME_PREFIX}pay" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".vip.UiVipActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait">
+            <!--第一次接入支付宝订阅，需要在支付宝配置一下订阅解约的回调地址，不配置解约的回调地址，就会造成我订阅了产品后，在支付宝进行解约后，我们后台不会收到回调，会导致用户的订阅状态不正确的问题。-->
+            <!--以下scheme协议是先签约后代扣的订阅才用到，先扣款后签约跟正常支付一样啥也不用配置-->
+            <!--scheme协议是支付宝启动VipActivity通知支付状态，回调的scheme协议需要运营在我们后台进行配置，拼接起来的scheme的地址就为：sxyypay://www.sxyypay.com，sxyy为包名去掉.符号-->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="www.${PAY_SCHEME_PREFIX}pay.com"
+                    android:scheme="${PAY_SCHEME_PREFIX}pay" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".vip.VipTemplateActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="www.${PAY_SCHEME_PREFIX}pay.com"
+                    android:scheme="${PAY_SCHEME_PREFIX}pay" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".activity.setting.UserSettingActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.forget.ForgetPasswordActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.register.RegisterActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.login.LoginActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".activity.userinfo.UserInfoActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.delete.DeleteAccountActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" /> <!-- 微信支付 begin -->
+        <activity
+            android:name=".wxapi.WXPaymentActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity-alias
+            android:name="${applicationId}.wxapi.WXPayEntryActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:targetActivity=".wxapi.WXPaymentActivity" /> <!-- 微信支付 end -->
+        <!-- 微信登录分享 begin -->
+        <activity
+            android:name="${applicationId}.wxapi.WXEntryActivity"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+
+</manifest>

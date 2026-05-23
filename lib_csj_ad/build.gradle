@@ -1,0 +1,102 @@
+plugins {
+    id 'com.android.library'
+    id 'kotlin-android'
+    id 'maven-publish'
+    id 'mediation-auto-adapter'
+    id 'kotlin-kapt'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+ext {
+    // artifactId
+    aarId = 'adlib'
+    aarDescription = 'aijianji advertisement component'
+    // snapshot version use x.x.x-snapshot, release version use x.x.x
+    versionName = rootProject.ext.ajjLibVersion.companyadutil
+    // 默认 false, true 代表推远程maven仓
+    publishToServer = false
+    // 基础组件为GROUP_LIB UI组件为GROUP_UI 模块组件为GROUP_MODULE
+    groupID = 'com.aijianji.androidlib'
+    // aar local path
+    localPath = '../repo'
+}
+
+def isUpgradeToMaven = true
+if (isUpgradeToMaven) {
+    apply from: "../nexus_maven_push.gradle"
+}
+
+android {
+    compileSdk rootProject.ext.android.compileSdkVersion
+
+    defaultConfig {
+        minSdk rootProject.ext.android.minSdkVersion
+        targetSdk rootProject.ext.android.targetSdkVersion
+        versionCode 3
+        versionName "1.0.1"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        viewBinding true
+        compose true
+    }
+
+    namespace 'com.fenghuajueli.lib_ad'
+}
+
+dependencies {
+    implementation rootProject.ext.library.appcompat
+    implementation rootProject.ext.library.recyclerview
+    implementation rootProject.ext.library.utilcodex
+
+    implementation "com.aijianji.lib:ad_base:${rootProject.ext.ajjLibVersion.ad_base}"
+
+    //穿山甲融合SDK
+    implementation rootProject.ext.ajjLibs.csjadlib
+    // ks 快手
+    implementation rootProject.ext.ajjLibs.adKSSDK
+    //广点通
+    implementation rootProject.ext.ajjLibs.gdtadsdk
+    //百度 SDK
+    implementation rootProject.ext.ajjLibs.adBaiduSDK
+
+    //ks adapter
+    implementation 'com.pangle_beta.cn:mediation-ks-adapter:5.3.20.1.0'
+    //gdt adapter
+    implementation 'com.pangle_beta.cn:mediation-gdt-adapter:4.680.1550.0'
+    //baidu adapter
+    implementation 'com.pangle_beta.cn:mediation-baidu-adapter:9.4503.0'
+    def composeBom = platform(rootProject.ext.library.composeBom)
+    implementation composeBom
+    androidTestImplementation composeBom
+    implementation rootProject.ext.library.composeFoundation
+
+    implementation rootProject.ext.library.glide
+    kapt rootProject.ext.library.glidecompiler
+}
+
+mediationAutoAdapter {
+    //自动适配adn 所有adn adapter，默认值为true，如果为false脚本功能全部关闭
+    autoUpdate false
+    //如果不想全部自动适配，可选择此项，默认值为空[]，可以不填写
+    //如果autoUpdate设置成false，此项不生效，不会自动适配adn adapter
+    //如果autoUpdate设置成true，autoUpdateAdn配置了adn，则生效配置的adn。
+    //autoUpdateAdn没有配置adn，自动适配所有的adn
+    autoUpdateAdn = ["gdt","baidu","ks"]
+}

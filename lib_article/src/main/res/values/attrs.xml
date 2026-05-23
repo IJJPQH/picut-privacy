@@ -1,0 +1,7 @@
+<resources>
+
+    <declare-styleable name="ProgressWebview">
+        <attr name="pw_is_article" format="boolean" />
+    </declare-styleable>
+
+</resources>

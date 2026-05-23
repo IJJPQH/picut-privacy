@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/deleteAccountBgColor"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/ivClose"
+            android:layout_width="49dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="40dp"
+            android:padding="15dp"
+            android:src="@mipmap/user_icon_shapewhite_01"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="15dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="账号注销"
+            android:textColor="@color/deleteAccountTitleTextColor"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivClose" />
+
+        <TextView
+            android:id="@+id/tvSubTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="7dp"
+            android:text="请您填写手机号，获取验证码后设置好新密码"
+            android:textColor="@color/deleteAccountSubTitleTextColor"
+            android:textSize="14sp"
+            android:visibility="invisible"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle"
+            tools:visibility="visible" />
+
+
+        <EditText
+            android:id="@+id/etInputPhone"
+            style="@style/BaseEditAccountStyle"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="33dp"
+            android:background="@mipmap/user_btn_account_01"
+            android:hint="输入您的手机号"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvSubTitle" />
+
+
+        <EditText
+            android:id="@+id/etInputCode"
+            style="@style/BaseEditCodeStyle"
+            android:layout_width="190dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="22dp"
+            android:hint="请输入验证码"
+            android:inputType="number"
+            android:maxLength="6"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etInputPhone" />
+
+        <Button
+            android:id="@+id/btnSendCode"
+            android:layout_width="150dp"
+            android:layout_height="60dp"
+            android:background="@mipmap/user_btn_toobtaincode_01"
+            android:gravity="center"
+            android:text="获取验证码"
+            android:textColor="@color/deleteAccountCodeTextColor"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/etInputCode"
+            app:layout_constraintStart_toEndOf="@id/etInputCode"
+            app:layout_constraintTop_toTopOf="@id/etInputCode" />
+
+
+        <TextView
+            android:id="@+id/btnComplete"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            app:layout_constraintVertical_bias="0.43"
+            android:layout_marginTop="41dp"
+            android:layout_marginBottom="41dp"
+            android:background="@mipmap/user_btn_registernow_01"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:text="立即注销"
+            android:textColor="@color/deleteAccountTextColor"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etInputCode" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

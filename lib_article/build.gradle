@@ -1,0 +1,99 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-kapt'
+    id 'maven-publish'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+ext {
+    // artifactId
+    aarId = 'cloud_article'
+    aarDescription = '图文云组件'
+    // snapshot version use x.x.x-snapshot, release version use x.x.x
+    versionName = rootProject.ext.ajjLibVersion.cloud_article
+    // 默认 false, true 代表推远程maven仓
+    publishToServer = true
+    // 基础组件为GROUP_LIB UI组件为GROUP_UI 模块组件为GROUP_MODULE
+    groupID = GROUP_MODULE
+    // aar local path
+    localPath = '../repo'
+}
+
+def isUpgradeToMaven = true
+if (isUpgradeToMaven) {
+    apply from: "../nexus_maven_push.gradle"
+}
+
+android {
+    compileSdk rootProject.ext.android.compileSdkVersion
+
+    defaultConfig {
+        minSdkVersion rootProject.ext.android.minSdkVersion
+        targetSdkVersion rootProject.ext.android.targetSdkVersion
+        kapt {
+            arguments {
+                arg("AROUTER_MODULE_NAME", project.getName())
+            }
+        }
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        compose true
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    namespace 'com.shangyi.lib_article'
+}
+
+dependencies {
+    implementation rootProject.ext.library.appcompat
+    implementation rootProject.ext.library.constraintlayout
+    implementation rootProject.ext.library.recyclerview
+    implementation rootProject.ext.library.activityktx
+    implementation rootProject.ext.library.fragmentktx
+    implementation rootProject.ext.library.lifecyclelivedataktx
+    implementation rootProject.ext.library.androidsupportv4
+    implementation rootProject.ext.library.googlematerial
+    implementation rootProject.ext.library.kotlin
+    implementation rootProject.ext.library.corektx
+    implementation rootProject.ext.library.kotlincoroutines
+    implementation rootProject.ext.library.lifecycleviewmodelktx
+    implementation rootProject.ext.library.lifecycleruntime
+    implementation "com.aijianji.lib:net:${rootProject.ext.ajjLibVersion.ajj_net}"
+    implementation rootProject.ext.library.utilcodex
+    // compose依赖
+    implementation platform(rootProject.ext.library.composeBom)
+    androidTestApi platform(rootProject.ext.library.composeBom)
+    implementation rootProject.ext.library.composeMaterial3
+    implementation rootProject.ext.library.composePreview
+    debugApi rootProject.ext.library.composePreviewDebug
+    implementation rootProject.ext.library.composeActivity
+    implementation rootProject.ext.library.composeLivedata
+    implementation rootProject.ext.library.composeWindow
+    implementation rootProject.ext.library.composeUiUtil
+    implementation rootProject.ext.library.composeUiUnit
+    implementation rootProject.ext.library.composeCoil
+    implementation rootProject.ext.library.lifecycleviewmodelc
+    implementation rootProject.ext.library.lifecycleruntimec
+    implementation rootProject.ext.library.composeConstraintlayout
+    implementation rootProject.ext.library.composeViewbinding
+}

@@ -1,0 +1,30 @@
+apply plugin: 'maven'
+
+configurations {
+    deployerJars
+}
+
+repositories {
+    mavenCentral()
+}
+
+//下面注释的方法也可以上传，这种是简略的写法，不生成javadoc文档之类的多余文件
+uploadArchives {
+    repositories {
+        mavenDeployer {
+//            repository(url: RELEASE_REPOSITORY_URL) {
+//                authentication(userName: NEXUS_USERNAME, password: NEXUS_PASSWORD)
+//            }
+            //文件发布到下面目录
+            repository(url: uri('../plugin'))
+            pom.project {
+                version '1.0.0'
+                artifactId 'topon'
+                groupId 'com.aijianji.androidlib'
+                packaging 'aar'
+                description 'company base kuaishouadlib'
+            }
+        }
+    }
+}
+

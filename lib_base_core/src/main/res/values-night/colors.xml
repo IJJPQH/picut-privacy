@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--关于我们页面背景颜色-->
+    <color name="about_bg_color">#000000</color>
+    <!--关于我们页面标题文字颜色-->
+    <color name="about_title_text_color">#FFFFFF</color>
+    <!--关于我们页面标题文字背景颜色-->
+    <color name="about_actionBar_bg_color">#000000</color>
+
+    <!--隐私协议页面背景颜色-->
+    <color name="privacy_bg_color">#000000</color>
+
+    <!--提示弹窗背景颜色-->
+    <color name="tips_dialog_bg_color">#000000</color>
+    <!--提示弹窗标题文字颜色-->
+    <color name="tips_dialog_title_color">#FFFFFF</color>
+    <!--提示弹窗取消按钮颜色-->
+    <color name="tips_dialog_cancel_color">#4A4A4C</color>
+
+</resources>

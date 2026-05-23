@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="38.5dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="21dp"
+            android:layout_centerInParent="true"
+            android:text="一键登录"
+            android:textColor="#ff000000"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+
+        <ImageView
+            android:id="@+id/ivQuitLogin"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="14dp"
+            android:layout_marginStart="5dp"
+            android:src="@mipmap/icon_shutdown_dialog" />
+    </RelativeLayout>
+
+
+    <TextView
+        android:id="@+id/tvOtherLogin"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="228dp"
+        android:gravity="center"
+        android:text="其他账号登录"
+        android:textColor="#ff999999"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+</RelativeLayout>

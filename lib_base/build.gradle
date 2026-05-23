@@ -1,0 +1,84 @@
+plugins {
+    id 'com.android.library'
+    id 'kotlin-android'
+    id 'kotlin-kapt'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'maven-publish'
+}
+
+android {
+    compileSdk rootProject.ext.android.compileSdkVersion
+
+    defaultConfig {
+        minSdkVersion rootProject.ext.android.minSdkVersion
+        targetSdkVersion rootProject.ext.android.targetSdkVersion
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        kapt {
+            arguments {
+                arg("AROUTER_MODULE_NAME", project.getName())
+            }
+        }
+
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a"
+        }
+
+
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        compose true
+    }
+    namespace 'com.fenghuajueli.libbasecoreui1'
+
+    configurations.implementation {
+        exclude group: 'com.ajj.lib.ad', module: 'kssdk'
+        exclude group: 'com.ajj.lib.ad', module: 'baidusdk'
+    }
+
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation rootProject.ext.library.aRouteApi
+    kapt rootProject.ext.library.aRouteCompiler
+    api rootProject.ext.ajjLibs.ijjCore
+    api project(path: ':module_route')
+
+    //广告管理模块
+    api rootProject.ext.ajjLibs.adSwitch
+    //滑块验证
+    api rootProject.ext.ajjLibs.sliderVerify
+
+    //compose依赖
+    def composeBom = platform(rootProject.ext.library.composeBom)
+    api composeBom
+    androidTestApi composeBom
+    api rootProject.ext.library.composeMaterial3
+    api rootProject.ext.library.composePreview
+    debugApi rootProject.ext.library.composePreviewDebug
+    api rootProject.ext.library.composeActivity
+    api rootProject.ext.library.composeLivedata
+    api rootProject.ext.library.composeWindow
+    api rootProject.ext.library.composeUiUtil
+    api rootProject.ext.library.composeUiUnit
+    api rootProject.ext.library.composeCoil
+    api rootProject.ext.library.lifecycleviewmodelc
+    api rootProject.ext.library.lifecycleruntimec
+    api rootProject.ext.library.composeConstraintlayout
+    api rootProject.ext.library.composeViewbinding
+}

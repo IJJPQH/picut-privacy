@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/feedbackbg"
+    android:id="@+id/onefeedbacklayout"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/top"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@color/white"
+        android:orientation="horizontal">
+        <ImageView
+            android:id="@+id/imageback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginLeft="20dp"
+            android:src="@mipmap/feedback_fh"/>
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:text="意见反馈"
+            android:textSize="18sp"
+            android:textColor="@color/host_black"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        app:layout_constraintTop_toBottomOf="@+id/top"
+        app:layout_constraintBottom_toTopOf="@+id/bottom"
+        android:layout_height="0dp"
+        android:layout_weight="10">
+        <LinearLayout
+            android:id="@+id/middlelayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:orientation="vertical"
+            >
+           <LinearLayout
+               android:id="@+id/layout_demand"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:orientation="vertical">
+            <View
+                android:id="@+id/view3"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:background="@color/feedbackbg"/>
+            <TextView
+                android:id="@+id/tv_xq"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|left"
+                android:layout_marginTop="20dp"
+                android:gravity="center|left"
+                android:textStyle="bold"
+                android:text="需求调研"
+                android:layout_marginLeft="16dp"
+                android:textSize="18sp"
+                android:textColor="@color/black"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|left"
+                android:layout_marginBottom="5dp"
+                android:layout_marginTop="5dp"
+                android:gravity="center|left"
+                android:text="您是否需要这些功能"
+                android:layout_marginLeft="16dp"
+                android:textSize="12sp"
+                android:textColor="@color/feedback_qs_nor"/>
+
+               <FrameLayout
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content">
+                   <androidx.recyclerview.widget.RecyclerView
+                       android:id="@+id/xqList"
+                       android:layout_width="match_parent"
+                       android:layout_height="wrap_content">
+
+                   </androidx.recyclerview.widget.RecyclerView>
+
+                   <include android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="center"
+                       android:visibility="gone"
+                       layout="@layout/layout_demand_sucess"/>
+
+                   <include android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="center"
+                       android:visibility="gone"
+                       layout="@layout/layout_demand_cancle"/>
+               </FrameLayout>
+
+
+               <LinearLayout
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content"
+                   android:layout_marginBottom="20dp"
+                   android:orientation="horizontal">
+                   <TextView
+                       android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="center|left"
+                       android:layout_marginTop="5dp"
+                       android:gravity="center|left"
+                       android:text="* "
+                       android:layout_marginLeft="16dp"
+                       android:textSize="12sp"
+                       android:textColor="@color/feedback_qs_red"/>
+                   <TextView
+                       android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="center|left"
+                       android:layout_marginTop="5dp"
+                       android:gravity="center|left"
+                       android:text="另有更需要解决的问题，请填写下方信息，告诉我们。"
+                       android:textSize="12sp"
+                       android:textColor="@color/feedback_qs_nor"/>
+               </LinearLayout>
+
+           </LinearLayout>
+
+            <View
+                android:id="@+id/view4"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:background="@color/feedbackbg"/>
+            <TextView
+                android:id="@+id/tv_qs_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|left"
+                android:gravity="center|left"
+                android:textStyle="bold"
+                android:text="问题类型"
+                android:layout_marginLeft="16dp"
+                android:layout_marginTop="18dp"
+                android:textSize="18sp"
+                android:textColor="@color/black"/>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center|left"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center|left"
+                    android:text="* "
+                    android:layout_marginLeft="16dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/feedback_qs_red"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center|left"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center|left"
+                    android:text="提示：会员问题可联系客服，更快解决"
+                    android:textSize="12sp"
+                    android:textColor="@color/feedback_qs_nor"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="20dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="horizontal">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/tv_qs_1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:textStyle="bold"
+                        android:text="使用疑问"
+                        android:textSize="14sp"
+                        android:background="@drawable/feedback_btn_question_sel"
+                        android:textColor="@color/feedback_qs_sel"/>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/tv_qs_2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:textStyle="bold"
+                        android:text="bug反馈"
+                        android:textSize="14sp"
+                        android:background="@drawable/feedback_btn_question_nor"
+                        android:textColor="@color/feedback_qs_nor"/>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/tv_qs_3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:textStyle="bold"
+                        android:text="会员问题"
+                        android:textSize="14sp"
+                        android:background="@drawable/feedback_btn_question_nor"
+                        android:textColor="@color/feedback_qs_nor"/>
+                </LinearLayout>
+            </LinearLayout>
+
+
+
+            <View
+                android:id="@+id/view0"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:background="@color/feedbackbg"/>
+
+            <TextView
+                android:id="@+id/tv_qs_des"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|left"
+                android:layout_marginTop="18dp"
+                android:gravity="center|left"
+                android:textStyle="bold"
+                android:text="问题描述"
+                android:layout_marginLeft="16dp"
+                android:textSize="18sp"
+                android:textColor="@color/black"/>
+
+
+
+
+                <EditText
+                        android:id="@+id/tv_wt_1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center|left"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginLeft="16dp"
+                        android:layout_marginRight="16dp"
+                        android:gravity="center|left"
+                        android:textStyle="bold"
+                        android:hint="手机型号"
+                        android:textSize="14sp"
+                    android:paddingLeft="20dp"
+                        android:background="@drawable/feedback_btn_qs_input_1"
+                    android:textColorHint="@color/feedback_gray"
+                    android:textColor="@color/feedback_gray"/>
+
+            <EditText
+                android:id="@+id/tv_wt_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|left"
+                android:layout_marginTop="20dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:gravity="center|left"
+                android:textStyle="bold"
+                android:hint="应用商店"
+                android:textSize="14sp"
+                android:paddingLeft="20dp"
+                android:background="@drawable/feedback_btn_qs_input_1"
+                android:textColorHint="@color/feedback_gray"
+                android:textColor="@color/feedback_gray"/>
+
+            <EditText
+                android:id="@+id/tv_wt_3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:layout_gravity="center|left|top"
+                android:layout_marginTop="20dp"
+                android:gravity="center|left|top"
+                android:textStyle="bold"
+                android:hint="问题描述"
+                android:paddingLeft="20dp"
+                android:paddingTop="5dp"
+                android:textSize="14sp"
+                android:background="@drawable/feedback_btn_qs_input_2"
+                android:layout_marginBottom="20dp"
+                android:textColorHint="@color/feedback_gray"
+                android:textColor="@color/feedback_gray"/>
+
+            <View
+                android:id="@+id/view1"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:background="@color/feedbackbg"/>
+            <TextView
+                android:id="@+id/tv_upload"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|left"
+                android:gravity="center|left"
+                android:textStyle="bold"
+                android:text="上传截图"
+                android:layout_marginLeft="16dp"
+                android:layout_marginTop="18dp"
+                android:textSize="18sp"
+                android:textColor="@color/black"/>
+
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center|left"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center|left"
+                    android:text="* "
+                    android:layout_marginLeft="16dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/feedback_qs_red"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center|left"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center|left"
+                    android:text="提示：请上传问题截图和付款凭证"
+                    android:textSize="12sp"
+                    android:textColor="@color/feedback_qs_nor"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="60dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+                    <ImageView
+                        android:id="@+id/image_chose"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@mipmap/aa_icon_picture_01"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="4"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/picList"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        ></androidx.recyclerview.widget.RecyclerView>
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/view2"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:background="@color/feedbackbg"/>
+
+            <TextView
+                android:id="@+id/tv_lxfs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|left"
+                android:layout_marginTop="18dp"
+                android:gravity="center|left"
+                android:textStyle="bold"
+                android:text="联系方式"
+                android:layout_marginLeft="16dp"
+                android:textSize="18sp"
+                android:textColor="@color/black"/>
+
+
+
+
+            <EditText
+                android:id="@+id/tv_wx"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|left"
+                android:layout_marginTop="20dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:gravity="center|left"
+                android:textStyle="bold"
+                android:hint="微信         选填，方便联系您"
+                android:textSize="14sp"
+                android:paddingLeft="20dp"
+                android:background="@drawable/feedback_btn_qs_input_1"
+                android:textColorHint="@color/feedback_gray"
+                android:textColor="@color/feedback_gray"/>
+
+            <EditText
+                android:id="@+id/tv_qq"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|left"
+                android:layout_marginTop="20dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:gravity="center|left"
+                android:textStyle="bold"
+                android:hint="QQ            选填，方便联系您"
+                android:textSize="14sp"
+                android:paddingLeft="20dp"
+                android:background="@drawable/feedback_btn_qs_input_1"
+                android:textColorHint="@color/feedback_gray"
+                android:textColor="@color/feedback_gray"/>
+
+            <EditText
+                android:id="@+id/tv_phone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|left"
+                android:layout_marginTop="20dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:layout_marginBottom="40dp"
+                android:gravity="center|left"
+                android:textStyle="bold"
+                android:hint="手机号      选填，方便联系您"
+                android:textSize="14sp"
+                android:paddingLeft="20dp"
+                android:background="@drawable/feedback_btn_qs_input_1"
+                android:textColorHint="@color/feedback_gray"
+                android:textColor="@color/feedback_gray"/>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bottom"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:background="@color/white"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/tv_commit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:text="提交反馈"
+            android:textSize="18sp"
+            android:background="@drawable/feedback_btn_tijiao_sel"
+            android:textColor="@color/white"/>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+</LinearLayout>

@@ -20,10 +20,6 @@ public abstract class BaseApplication extends Application {
     public abstract String getChannel();
     public abstract String getHttpHost();
 
-    public String getUmAppKey() {
-        return MetaDataUtils.getMetaDataInApp("UMENG_APPKEY");
-    }
-
     public void initThirdSdk() {
         // Google Play version - no Chinese SDK initialization
     }

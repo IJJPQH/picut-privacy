@@ -37,10 +37,7 @@ import com.ll.permission.AllowPermissionUseCase
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import com.blankj.utilcode.util.ToastUtils
 import com.fenghuajueli.libbasecoreui.mvp.BaseActivity
-import com.fenghuajueli.libbasecoreui.utils.AdUtil
-import com.fenghuajueli.libbasecoreui.utils.UmEventLocalUtils
 import com.sy.subject_segmentation.camera.MssPngToMediaStore
 import com.sy.subject_segmentation.camera.MssCameraXBinder
 import com.sy.subject_segmentation.data.MssFavoritesRepository
@@ -210,9 +207,7 @@ open class SubjectSegmentationActivity : BaseActivity() {
                 mattingOutlineColorArgb = ui.matting.outlineColorArgb,
                 selectedMould = ui.selectedMould,
                 onMouldChange = {
-                  orderedIds.indexOf(it).takeIf { it != -1 }?.let { index ->
-                    UmEventLocalUtils.onEvent("cutout_type", "0${index + 1}")
-                  }
+                  orderedIds.indexOf(it).takeIf { it != -1 }
                   mssViewModel.onEvent(MssUiEvent.SetSelectedMould(it))
                 },
                 recognizeEnabled = ui.recognizeEnabled,
@@ -249,10 +244,7 @@ open class SubjectSegmentationActivity : BaseActivity() {
                 onToolbarHy = { restoreMattingFromOriginal() },
                 onToolbarHt = { openGalleryWithPermission(workbenchTabAfterPick = null) },
                 onToolbarBc = {
-                  UmEventLocalUtils.onEvent("cutout_save")
-                  AdUtil.clickAdAndPay(this@SubjectSegmentationActivity, 1) {
-                    runSegmentationOnCurrentImage()
-                  }
+                  runSegmentationOnCurrentImage()
                 },
               )
             },
@@ -269,16 +261,12 @@ open class SubjectSegmentationActivity : BaseActivity() {
                 onOpenFavorites = { mssViewModel.onEvent(MssUiEvent.NavigateFavorites) },
                 onPunchAndSave = { captureFromCamera() },
                 onShutter = {
-                  UmEventLocalUtils.onEvent("cam_save")
-                  AdUtil.clickAdAndPay(this@SubjectSegmentationActivity, 1) {
-                    captureFromCamera()
-                  }
+                  captureFromCamera()
                 },
                 onToolIndex = { index ->
-                  UmEventLocalUtils.onEvent("cam_type","0${index+1}")
-                  val mouldId = com.sy.subject_segmentation.ui.editor.mattingTemplateRows.getOrNull(index)?.id
+                  val mouldId = mattingTemplateRows.getOrNull(index)?.id
                   if (mouldId != null) {
-                    mssViewModel.onEvent(com.sy.subject_segmentation.viewmodel.MssUiEvent.SetSelectedMould(mouldId))
+                    mssViewModel.onEvent(MssUiEvent.SetSelectedMould(mouldId))
                   }
                 },
                 punchIsBusy = ui.recognizeBusy,
@@ -449,7 +437,6 @@ open class SubjectSegmentationActivity : BaseActivity() {
   private fun handleHomeEvent(event: ArtStampHomeUiEvent) {
     when (event) {
       ArtStampHomeUiEvent.TakePhoto -> {
-        UmEventLocalUtils.onEvent("cam_use")
         openCameraWithPermission()
       }
       ArtStampHomeUiEvent.UploadImage,
@@ -463,7 +450,6 @@ open class SubjectSegmentationActivity : BaseActivity() {
       is ArtStampHomeUiEvent.OpenWorkbenchGeneralAtTab ->
         mssViewModel.onEvent(MssUiEvent.NavigateWorkbenchGeneral(event.tabIndex))
       is ArtStampHomeUiEvent.PickImageThenOpenWorkbenchGeneralAtTab ->{
-        UmEventLocalUtils.onEvent("cutout_use")
         openGalleryWithPermission(workbenchTabAfterPick = event.tabIndex)
       }
     }

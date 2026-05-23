@@ -33,7 +33,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.fenghuajueli.libbasecoreui.utils.BannerAdView
 import com.sy.subject_segmentation.R
 import com.sy.subject_segmentation.ui.MssFavoritesUnreadBadge
 
@@ -84,8 +83,6 @@ fun ArtStampHomeScreen(
           onUploadImage = { onEvent(ArtStampHomeUiEvent.PickImageThenOpenWorkbenchGeneralAtTab(0)) },
         )
       }
-
-      BannerAdView(tag = "ArtStampHomeScreen")
     }
   }
 }

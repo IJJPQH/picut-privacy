@@ -9,9 +9,9 @@
 <!--    android:label="${APP_NAME}-->
     <application
         android:name=".MyApplication"
-        android:icon="${APP_ICON}"
-        android:label="${APP_NAME}"
-        android:roundIcon="${APP_ICON}"
+        android:icon="@mipmap/launcherapp"
+        android:label="ArtStamp"
+        android:roundIcon="@mipmap/launcherapp"
         android:supportsRtl="true"
         android:networkSecurityConfig="@xml/network_config"
         android:usesCleartextTraffic="true"

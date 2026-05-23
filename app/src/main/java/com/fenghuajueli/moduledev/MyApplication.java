@@ -15,7 +15,7 @@ public class MyApplication extends BaseApplication {
 
     @Override
     public int getDayNightMode() {
-        return -1; // MODE_NIGHT_FOLLOW_SYSTEM
+        return -1;
     }
 
     @Override

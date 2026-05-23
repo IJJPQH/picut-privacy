@@ -18,8 +18,12 @@
         tools:replace="android:allowBackup,android:label,android:theme,android:networkSecurityConfig"
         android:allowBackup="false"
         android:theme="@style/BaseAppTheme">
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713"
+            tools:replace="android:value" />
 
-        <!-- 记得替换为自己app的key-->
+        <!-- 璁板緱鏇挎崲涓鸿嚜宸盿pp鐨刱ey-->
         <meta-data
             android:name="UMENG_APPKEY"
             android:value="${UMENG_CHANNEL_KEY}" />

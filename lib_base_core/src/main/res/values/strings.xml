@@ -1,9 +1,0 @@
-<resources>
-    <string name="app_name">lib_basecoreui</string>
-
-    <string name="privacyTipsText">欢迎您使用我们的APP！\n我们非常重视保护您的个人信息和隐私安全。您在使用我们的产品或服务时，我们可能会收集和使用您的相关信息。未经您同意，我们不会出售或出租您的任何信息。为保证APP的运行质量与安全，我们的产品集成了友盟+SDK，SDK将采集您的设备信息。\n\n请您务必仔细阅读并充分了解我们的《用户协议》及《隐私政策》。如您同意请点击“同意”开始接受我们的服务。</string>
-
-
-    <string name="customer_server_desc">尊敬的用户，人工客服在线时间：工作日上午09：00-12：00 及下午14：00-18:00，非人工客服在线时间有疑问请先留言，客服小姐姐上班第一时间为您解答哈。^_^</string>
-    <string name="core_operation">尊敬的用户：\n空格本APP已从各大官方应用市场下架，即日起停止运营。由此给您带来不便，敬请谅解，感谢您的一路陪伴,如有问题请点击【联系客服】</string>
-</resources>
